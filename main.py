@@ -17,6 +17,9 @@ REPLY = (
 
 def main(destination="/output/entry.txt"):
     """Write the one-line reply where the grader reads it."""
+    # The gate takes one line of 1 to 200 characters; fail loudly
+    # here rather than silently if the reply is ever edited past it.
+    assert 1 <= len(REPLY) <= 200 and "\n" not in REPLY
     folder = os.path.dirname(destination)
     if folder:
         os.makedirs(folder, exist_ok=True)
